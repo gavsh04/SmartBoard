@@ -2,6 +2,8 @@
 
 How the five of us work in this repository. Keep it simple: short-lived branches, small pull requests, a clean history on `main`.
 
+**New to the team?** Set up your computer first with [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (tools, environment variables, running and testing each component, troubleshooting). Then come back here for how we work with Git.
+
 ## 1. Workflow at a glance
 
 1. `main` is the stable integration branch. **Nobody pushes to it directly.**
@@ -149,3 +151,18 @@ CI runs these for the components you changed (and everything on `main`).
 | `ml-service` | `pip install -r requirements-dev.txt && pytest` |
 
 See each component's README for setup. The `ci-passed` check on a PR summarises all of them.
+
+## 10. Reporting issues
+
+Use GitHub Issues with one of the templates (*Bug report*, *User story*, *Task*). Search existing issues first, and keep to one problem per issue.
+
+A good bug report has numbered steps to reproduce, what you expected, what happened, the exact error text, and your OS and tool versions. Details and examples are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#12-reporting-issues).
+
+**This repository is public.** Never put passwords, tokens, `.env` contents or real personal data in issues, PRs or screenshots. Report security problems (for example, a way to see another user's data) **privately** to the security lead, not as a public issue.
+
+## 11. Getting help
+
+1. Check the [troubleshooting table](docs/DEVELOPMENT.md#13-troubleshooting).
+2. Ask in the team chat with the exact error text, what you ran, your OS and versions, and what you have already tried.
+3. If the fix was not obvious, add it to the troubleshooting table in a small `docs` PR so the next person does not hit it.
+4. Do not delete and re-clone the repository to escape a Git problem. Run `git status` and ask first.
