@@ -63,8 +63,12 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      # Use the Maven preinstalled on ubuntu-latest instead of ./mvnw, which downloads Maven from
+      # Maven Central on every run and fails the job whenever that download flakes. The wrapper
+      # stays in the repo for local development.
+      - run: mvn -version
       # Testcontainers uses the Docker available on ubuntu-latest runners.
-      - run: ./mvnw -B verify
+      - run: mvn -B verify
 
   web-test:
     needs: changes
