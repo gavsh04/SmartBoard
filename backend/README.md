@@ -8,7 +8,7 @@ Spring Boot 3 modular monolith (Java 21, Maven). It is the system of record for 
 src/main/java/com/smartboard/
   SmartBoardApplication.java   entry point
   shared/                      cross-cutting config, error handling, security wiring
-  auth/ user/ property/ tenancy/ maintenance/ communication/ notification/
+  auth/ user/ property/ tenancy/ maintenance/
   mlclient/                    REST client for the ML service
 src/main/resources/
   application.yml              config (all secrets come from environment variables)

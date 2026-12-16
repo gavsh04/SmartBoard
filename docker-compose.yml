@@ -1,5 +1,7 @@
 # Local development stack. Web and mobile run natively (npm) for hot reload.
 # Usage: cp .env.example .env, then `docker compose up -d`.
+# POSTGRES_PASSWORD is required by every docker compose command (it is checked when the file is read).
+# Ports are bound to 127.0.0.1 so services are not reachable from other machines on the network.
 services:
   postgres:
     image: postgres:16-alpine
@@ -8,7 +10,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-smartboard}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -20,7 +22,7 @@ services:
   ml-service:
     build: ./ml-service
     ports:
-      - "${ML_SERVICE_PORT:-8000}:8000"
+      - "127.0.0.1:${ML_SERVICE_PORT:-8000}:8000"
 
   # Optional: run the backend in a container with `docker compose --profile backend up`.
   # Day to day, run it from your IDE or `./mvnw spring-boot:run` instead.
@@ -33,7 +35,7 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       ML_SERVICE_URL: http://ml-service:8000
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
       postgres:
         condition: service_healthy

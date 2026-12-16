@@ -28,7 +28,7 @@ npm install
 npm start          # then press i (iOS), a (Android) or scan the QR code with Expo Go
 ```
 
-On a physical device, the backend URL must be the computer's LAN address, not `localhost`. Configure it through an `EXPO_PUBLIC_*` variable (see `.env.example` at the repo root) once the API client exists.
+On a physical device, the backend URL must be the computer's LAN address, not `localhost`. The API client does not exist yet. When it does, read the base URL from `EXPO_PUBLIC_API_URL` (a commented example is in `.env.example` at the repo root).
 
 ## Scripts
 
