@@ -1,5 +1,7 @@
 # Documentation
 
+Start with [DEVELOPMENT.md](DEVELOPMENT.md) to set up your computer and run each component.
+
 | Folder | Contents |
 |---|---|
 | `architecture/` | system architecture, component and deployment diagrams |

@@ -64,7 +64,7 @@ cd backend && ./mvnw spring-boot:run       # see backend/README.md
 
 Then see `web/README.md` and `mobile/README.md` for the clients. Never commit `.env`.
 
-Team workflow (branches, commits, pull requests, rebasing): see [CONTRIBUTING.md](CONTRIBUTING.md).
+Detailed setup for every component: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Team workflow (branches, commits, pull requests, rebasing): [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Project Information
 
