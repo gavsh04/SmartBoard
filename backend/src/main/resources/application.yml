@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: smartboard-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smartboard}
+    username: ${DB_USERNAME:smartboard}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+smartboard:
+  ml-service:
+    base-url: ${ML_SERVICE_URL:http://localhost:8000}
