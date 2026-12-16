@@ -25,9 +25,11 @@ The proposed system aims to include:
 | Component | Technology |
 |---|---|
 | Mobile Application | React Native |
+| Web Application | React, TypeScript, Tailwind CSS |
 | Frontend Language | TypeScript |
-| Backend | Java, Spring Boot |
+| Backend | Java 21, Spring Boot 3, Maven |
 | Database | PostgreSQL |
+| Infrastructure | Docker, Docker Compose, GitHub Actions |
 | Machine Learning Service | Python, FastAPI |
 
 ## System Architecture
@@ -36,7 +38,31 @@ SmartBoard follows a modular architecture consisting of a cross-platform mobile 
 
 ## Project Structure
 
-The repository will contain the source code, documentation and other project-related resources as development progresses.
+Monorepo. Each component has its own README with setup and run instructions.
+
+```
+backend/          Spring Boot 3 modular monolith (Java 21, Maven), system of record
+web/              React + TypeScript + Tailwind CSS client for owners and admins
+mobile/           React Native (Expo) + TypeScript client for tenants
+ml-service/       FastAPI + scikit-learn service, called by the backend over REST
+infrastructure/   local development infrastructure notes
+docs/             architecture, database, API contracts, testing, design, meetings, decisions
+landing/          marketing landing page (static HTML/CSS/JS)
+.github/          CI workflows, issue and pull request templates
+docker-compose.yml  local PostgreSQL, ML service and optional backend
+```
+
+## Getting Started
+
+Prerequisites: Docker Desktop, JDK 21, Node.js 22 LTS (22.13 or newer; see `.nvmrc`), Python 3.12.
+
+```
+cp .env.example .env                       # set POSTGRES_PASSWORD and DB_PASSWORD
+docker compose up -d postgres ml-service   # database and ML service
+cd backend && ./mvnw spring-boot:run       # see backend/README.md
+```
+
+Then see `web/README.md` and `mobile/README.md` for the clients. Never commit `.env`.
 
 ## Project Information
 
@@ -57,6 +83,6 @@ The repository will contain the source code, documentation and other project-rel
 
 ## Project Status
 
-<code>Currently in the design and documentation phase.</code>
+<code>Design phase complete. Implementation is starting: the repository foundation is in place; no business features are implemented yet.</code>
 
 This repository is maintained as part of the Agile Team Project coursework.

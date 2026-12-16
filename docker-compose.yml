@@ -1,0 +1,44 @@
+# Local development stack. Web and mobile run natively (npm) for hot reload.
+# Usage: cp .env.example .env, then `docker compose up -d`.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smartboard}
+      POSTGRES_USER: ${POSTGRES_USER:-smartboard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ml-service:
+    build: ./ml-service
+    ports:
+      - "${ML_SERVICE_PORT:-8000}:8000"
+
+  # Optional: run the backend in a container with `docker compose --profile backend up`.
+  # Day to day, run it from your IDE or `./mvnw spring-boot:run` instead.
+  backend:
+    profiles: ["backend"]
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-smartboard}
+      DB_USERNAME: ${POSTGRES_USER:-smartboard}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      ML_SERVICE_URL: http://ml-service:8000
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
+
+volumes:
+  postgres-data:

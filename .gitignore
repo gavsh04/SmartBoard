@@ -22,3 +22,56 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# --- SmartBoard monorepo additions ---
+
+# Environment files and secrets (the example file is tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Maven / Java
+target/
+!.mvn/wrapper/maven-wrapper.properties
+*.iml
+
+# Node (web, mobile)
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+.expo/
+web-build/
+expo-env.d.ts
+npm-debug.log*
+
+# Python (ml-service)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Trained model artefacts
+*.pkl
+*.joblib
+
+# IDEs and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Local tooling and developer-specific overrides
+.claude/settings.local.json
+application-local.yml
+application-local.yaml
+application-local.properties
