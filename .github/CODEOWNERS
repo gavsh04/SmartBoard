@@ -5,3 +5,10 @@
 # /ml-service/     @owner4
 # /infrastructure/ @owner5
 # /.github/        @owner5
+
+# Security-sensitive paths. Replace the placeholders, uncomment, and (optionally) enable
+# "Require review from Code Owners" in the branch protection rules.
+# /backend/src/main/java/com/smartboard/auth/    @security-lead
+# /backend/src/main/java/com/smartboard/shared/  @security-lead
+# /docker-compose.yml                            @security-lead
+# /.env.example                                  @security-lead

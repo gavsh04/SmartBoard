@@ -1,0 +1,23 @@
+# Squash merging uses the PR title as the commit message on main, so it must follow Conventional Commits.
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  check-title:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|chore|test|refactor|perf|ci|build)(\([a-z0-9-]+\))?!?: .{1,72}$'
+          if ! grep -qE "$pattern" <<< "$PR_TITLE"; then
+            echo "PR title does not follow Conventional Commits: $PR_TITLE"
+            echo "Expected: <type>(<scope>): <summary>, e.g. feat(maintenance): add request submission endpoint"
+            exit 1
+          fi
